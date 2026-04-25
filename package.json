@@ -1,0 +1,32 @@
+{
+  "name": "directus-extension-point-picker",
+  "description": "Directus interface that lets editors click on a shared plan image and save the click position as { x, y } JSON. The plan is sourced from a singleton collection (defaults to app_config.festival_plan) so every field using the interface points at the same image.",
+  "icon": "ads_click",
+  "version": "1.0.0",
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "directus-custom-interface"
+  ],
+  "type": "module",
+  "directus:extension": {
+    "type": "interface",
+    "path": "dist/index.js",
+    "source": "src/index.ts",
+    "host": "^11.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "directus-extension build",
+    "dev": "directus-extension build -w --no-minify",
+    "link": "directus-extension link",
+    "validate": "directus-extension validate"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "^13.0.0",
+    "typescript": "^5.4.0",
+    "vue": "^3.4.0"
+  }
+}
