@@ -62,20 +62,37 @@ interface PlanPoint {
   y: number;
 }
 
+// Standard props every Directus interface receives (see
+// app/src/components/v-form/components/form-field-interface.vue) plus
+// our own option props spread from `meta.options`.
 const props = withDefaults(
   defineProps<{
     value?: PlanPoint | null;
+    disabled?: boolean;
+    loading?: boolean;
+    width?: string;
+    collection?: string;
+    field?: string;
+    primaryKey?: string | number | null;
+    autofocus?: boolean;
+    direction?: 'ltr' | 'rtl';
     sourceCollection?: string | null;
     sourceField?: string | null;
     markerColor?: string | null;
-    disabled?: boolean;
   }>(),
   {
     value: null,
+    disabled: false,
+    loading: false,
+    width: 'full',
+    collection: '',
+    field: '',
+    primaryKey: null,
+    autofocus: false,
+    direction: 'ltr',
     sourceCollection: 'app_config',
     sourceField: 'festival_plan',
     markerColor: '#FF3B30',
-    disabled: false,
   },
 );
 
@@ -102,9 +119,10 @@ const disabledState = computed(
 
 const planUrl = computed(() => {
   if (!planAssetId.value) return null;
-  // Directus file assets resolve under `/assets/<uuid>` from any path
-  // inside the admin app — useApi() is rooted at the API origin.
-  return `/assets/${planAssetId.value}`;
+  // Build against the SDK's API base so this works when the admin app
+  // is served from a different origin than the API.
+  const base = (api.defaults.baseURL ?? '').replace(/\/$/, '');
+  return `${base}/assets/${planAssetId.value}`;
 });
 
 async function loadPlanReference() {

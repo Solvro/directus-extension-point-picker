@@ -13,6 +13,7 @@ export default defineInterface({
   component: InterfaceComponent,
   types: ['json'],
   group: 'selection',
+  recommendedDisplays: ['raw'],
   options: [
     {
       field: 'sourceCollection',
@@ -20,6 +21,10 @@ export default defineInterface({
       type: 'string',
       meta: {
         interface: 'system-collection',
+        options: {
+          includeSystem: false,
+          includeSingleton: true,
+        },
         note:
           'Singleton collection that holds the plan image reference. ' +
           'Defaults to `app_config`.',
@@ -34,7 +39,11 @@ export default defineInterface({
       name: 'Source field',
       type: 'string',
       meta: {
-        interface: 'input',
+        interface: 'system-field',
+        options: {
+          collectionField: 'sourceCollection',
+          typeAllowList: ['uuid'],
+        },
         note:
           'Field on the source collection holding the directus_files UUID. ' +
           'Defaults to `festival_plan`.',
